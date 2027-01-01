@@ -32,18 +32,18 @@ fun SoundBoardScreen() {
     val context = LocalContext.current
 
     val sounds = listOf(
-        SoundItem("按钮1", R.raw.sound1),
-        SoundItem("按钮2", R.raw.sound2),
-        SoundItem("按钮3", R.raw.sound3),
-        SoundItem("按钮4", R.raw.sound4),
-        SoundItem("按钮5", R.raw.sound5),
-        SoundItem("按钮6", R.raw.sound6),
-        SoundItem("按钮7", R.raw.sound7),
-        SoundItem("按钮8", R.raw.sound8),
-        SoundItem("按钮9", R.raw.sound9),
-        SoundItem("按钮10", R.raw.sound10),
-        SoundItem("按钮11", R.raw.sound11),
-        SoundItem("按钮12", R.raw.sound12)
+        SoundItem("冰冰冰", R.raw.sound1),
+        SoundItem("法！！！", R.raw.sound2),
+        SoundItem("咯咯咯咯", R.raw.sound3),
+        SoundItem("啊哈哈哈哈", R.raw.sound4),
+        SoundItem("MJ", R.raw.sound5),
+        SoundItem("奶娃笑", R.raw.sound6),
+        SoundItem("小猫嘲笑", R.raw.sound7),
+        SoundItem("防空警报", R.raw.sound8),
+        SoundItem("gat out", R.raw.sound9),
+        SoundItem("钢管", R.raw.sound10),
+        SoundItem("你已经很好", R.raw.sound11),
+        SoundItem("67676767", R.raw.sound12)
     )
 
     var player by remember { mutableStateOf<MediaPlayer?>(null) }
