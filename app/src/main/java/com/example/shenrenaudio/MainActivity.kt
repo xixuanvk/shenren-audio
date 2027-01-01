@@ -1,0 +1,122 @@
+package com.example.shenrenaudio
+
+import android.media.MediaPlayer
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            MaterialTheme {
+                SoundBoardScreen()
+            }
+        }
+    }
+}
+
+data class SoundItem(val label: String, val resId: Int)
+
+@Composable
+fun SoundBoardScreen() {
+    val context = LocalContext.current
+
+    val sounds = listOf(
+        SoundItem("按钮1", R.raw.sound1),
+        SoundItem("按钮2", R.raw.sound2),
+        SoundItem("按钮3", R.raw.sound3),
+        SoundItem("按钮4", R.raw.sound4),
+        SoundItem("按钮5", R.raw.sound5),
+        SoundItem("按钮6", R.raw.sound6),
+        SoundItem("按钮7", R.raw.sound7),
+        SoundItem("按钮8", R.raw.sound8),
+        SoundItem("按钮9", R.raw.sound9),
+        SoundItem("按钮10", R.raw.sound10),
+        SoundItem("按钮11", R.raw.sound11),
+        SoundItem("按钮12", R.raw.sound12)
+    )
+
+    var player by remember { mutableStateOf<MediaPlayer?>(null) }
+    var playingIndex by remember { mutableStateOf<Int?>(null) }
+
+    fun stopCurrent() {
+        player?.let {
+            try { it.stop() } catch (_: Exception) {}
+            it.release()
+        }
+        player = null
+        playingIndex = null
+    }
+
+    fun playAt(index: Int) {
+        if (playingIndex == index) {
+            stopCurrent()
+            return
+        }
+        stopCurrent()
+        val mp = MediaPlayer.create(context, sounds[index].resId)
+        mp.setOnCompletionListener {
+            stopCurrent()
+        }
+        mp.start()
+        player = mp
+        playingIndex = index
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Button(
+            onClick = { stopCurrent() },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(72.dp)
+        ) {
+            Text("停止播放", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            for (row in 0 until 4) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    for (col in 0 until 3) {
+                        val index = row * 3 + col
+                        Button(
+                            onClick = { playAt(index) },
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                        ) {
+                            Text(
+                                text = sounds[index].label,
+                                fontSize = 16.sp
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
